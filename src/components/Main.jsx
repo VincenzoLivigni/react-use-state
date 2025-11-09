@@ -46,11 +46,11 @@ export default function Main() {
         <main>
             <div className="container py-3">
 
-                <div className="btn d-flex gap-2">
+                <div className="d-flex gap-2">
 
                     {
                         languages.map((item) => (
-                            <button onClick={() => cards(item.id)} key={item.id} className="btn btn-primary">{item.title}</button>
+                            <button onClick={() => cards(item.id)} key={item.id} className={`btn ${change === item.id ? "btn-warning" : "btn-primary"}`}>{item.title}</button>
                         ))
                     }
 
@@ -71,6 +71,6 @@ export default function Main() {
                     </div>
                 </div>
             </div>
-        </main>
+        </main >
     )
 }
