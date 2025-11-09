@@ -2,7 +2,7 @@ import { useState } from "react";
 
 export default function Main() {
 
-    const [change, setChange] = useState(1);
+    const [change, setChange] = useState(null);
 
     function cards(id) {
         setChange(change === id ? null : id)
@@ -45,32 +45,31 @@ export default function Main() {
     return (
         <main>
             <div className="container py-3">
-
                 <div className="d-flex gap-2">
-
                     {
                         languages.map((item) => (
                             <button onClick={() => cards(item.id)} key={item.id} className={`btn ${change === item.id ? "btn-warning" : "btn-primary"}`}>{item.title}</button>
                         ))
                     }
-
                 </div>
 
 
                 <div className="card">
-                    <div class="card-body">
+                    <div className="card-body">
                         {
-                            languages.map((item) => (
-                                <>
-                                    {change === item.id && <h3>{item.title}</h3>}
-                                    {change === item.id && <p key={item.id}>{item.description}</p>}
-                                </>
-                            ))
+                            change === null ? (
+                                <p>Nessun linguaggio selezionato</p>
+                            ) : (
+                                languages.map((item) => (
+                                    <>
+                                        {change === item.id && <h3>{item.title}</h3>}
+                                        {change === item.id && <p key={item.id}>{item.description}</p>}
+                                    </>
+                                )))
                         }
-
                     </div>
                 </div>
             </div>
-        </main >
+        </main>
     )
 }
